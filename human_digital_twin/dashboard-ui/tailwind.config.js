@@ -8,43 +8,72 @@ module.exports = {
     theme: {
         extend: {
             colors: {
-                // Neon Dusk Theme
-                // Primary: #00D4FF (Cyan/Neon Blue)
+                // Cosmic Purple Theme (via CSS Variables)
+                background: 'hsl(var(--background))',
+                foreground: 'hsl(var(--foreground))',
+                card: {
+                    DEFAULT: 'hsl(var(--card))',
+                    foreground: 'hsl(var(--card-foreground))',
+                },
+                popover: {
+                    DEFAULT: 'hsl(var(--popover))',
+                    foreground: 'hsl(var(--popover-foreground))',
+                },
                 primary: {
-                    50: '#e0faff',
-                    100: '#bbf4ff',
-                    200: '#86ecff',
-                    300: '#3fe2ff',
-                    400: '#00d4ff', // Main Neon Blue
-                    500: '#00b6eb',
-                    600: '#0090c2',
-                    700: '#00729d',
-                    800: '#006085',
-                    900: '#024f6e',
-                    950: '#00334a',
+                    DEFAULT: 'hsl(var(--primary))',
+                    foreground: 'hsl(var(--primary-foreground))',
+                    50: '#f5f3ff',
+                    100: '#ede9fe',
+                    200: '#ddd6fe',
+                    300: '#c4b5fd',
+                    400: '#a78bfa',
+                    500: '#8b5cf6',
+                    600: '#7c3aed',
+                    700: '#6d28d9',
+                    800: '#5b21b6',
+                    900: '#4c1d95',
+                    950: '#2e1065',
                 },
-                // Background: #020024 (Deep Navy/Black)
-                dark: {
-                    50: '#eaecf9',
-                    100: '#dbe0f5',
-                    200: '#c0c8ec',
-                    300: '#9aa5e0',
-                    400: '#757fd1',
-                    500: '#585ec0',
-                    600: '#4346a0',
-                    700: '#373881',
-                    800: '#2f3066',
-                    900: '#282952',
-                    950: '#020024', // Main Background
+                secondary: {
+                    DEFAULT: 'hsl(var(--secondary))',
+                    foreground: 'hsl(var(--secondary-foreground))',
                 },
-                // Aliases for compatibility
-                cyan: {
+                muted: {
+                    DEFAULT: 'hsl(var(--muted))',
+                    foreground: 'hsl(var(--muted-foreground))',
+                },
+                accent: {
+                    DEFAULT: 'hsl(var(--accent))',
+                    foreground: 'hsl(var(--accent-foreground))',
+                },
+                destructive: {
+                    DEFAULT: 'hsl(var(--destructive))',
+                    foreground: 'hsl(var(--destructive-foreground))',
+                },
+                border: 'hsl(var(--border))',
+                input: 'hsl(var(--input))',
+                ring: 'hsl(var(--ring))',
+
+                // Ultimate Hero Theme Colors
+                'neon-blue': '#00f3ff',   // Cyan/Electric Blue
+                'neon-purple': '#bc13fe', // Violet
+                'neon-pink': '#ff00ff',   // High-vis accent
+                'deep-space': '#020024',  // Dark navy background
+                'medical-teal': '#00ff9d', // Health data signals
+
+                // Preserving existing colors just in case
+                neon: {
                     400: '#00D4FF',
                     500: '#00b6eb',
                 },
                 slate: {
                     900: '#020024',
                 }
+            },
+            fontFamily: {
+                sans: ['var(--font-space-grotesk)', 'sans-serif'],
+                orbitron: ['var(--font-orbitron)', 'sans-serif'],
+                cursive: ['var(--font-sacramento)', 'cursive'],
             },
             backgroundImage: {
                 'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
@@ -55,6 +84,7 @@ module.exports = {
                 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                 'float': 'float 6s ease-in-out infinite',
                 'glow': 'glow 2s ease-in-out infinite alternate',
+                'scan': 'scan 4s linear infinite',
             },
             keyframes: {
                 float: {
@@ -65,6 +95,10 @@ module.exports = {
                     '0%': { boxShadow: '0 0 5px rgba(0, 212, 255, 0.5)' },
                     '100%': { boxShadow: '0 0 20px rgba(0, 212, 255, 0.8)' },
                 },
+                scan: {
+                    '0%': { transform: 'translateY(-100%)' },
+                    '100%': { transform: 'translateY(100%)' },
+                }
             },
         },
     },

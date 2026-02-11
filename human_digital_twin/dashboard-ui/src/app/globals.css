@@ -2,92 +2,179 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-    --background-rgb: 3, 0, 20;
-    --foreground-rgb: 255, 255, 255;
-    --primary-rgb: 0, 242, 234;
-    /* Electric Cyan */
-    --secondary-rgb: 168, 85, 247;
-    /* Neon Purple */
-    --accent-rgb: 204, 255, 0;
-    /* Acid Lime */
+@layer base {
+    :root {
+        /* COSMIC PURPLE THEME */
+        --background: 265 48% 5%;
+        /* #0b0416 - Deep Void Purple */
+        --foreground: 210 40% 98%;
+
+        --card: 265 48% 7%;
+        /* Slightly lighter void */
+        --card-foreground: 210 40% 98%;
+
+        --popover: 265 48% 5%;
+        --popover-foreground: 210 40% 98%;
+
+        --primary: 270 95% 65%;
+        /* #a78bfa - Vivid Violet */
+        --primary-foreground: 210 40% 98%;
+
+        --secondary: 290 80% 60%;
+        /* #d946ef - Fuchsia */
+        --secondary-foreground: 210 40% 98%;
+
+        --muted: 265 30% 15%;
+        --muted-foreground: 260 20% 65%;
+
+        --accent: 270 95% 65%;
+        --accent-foreground: 210 40% 98%;
+
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 210 40% 98%;
+
+        --border: 265 30% 15%;
+        --input: 265 30% 15%;
+        --ring: 270 95% 65%;
+        /* Violet Ring */
+
+        --radius: 0.75rem;
+
+        /* Cosmic Gradients */
+        --bg-gradient-start: #0b0416;
+        --bg-gradient-end: #1e1b4b;
+        /* Indigo-950 */
+        --glass-border: rgba(139, 92, 246, 0.2);
+        /* Violet border */
+        --glass-bg: rgba(11, 4, 22, 0.7);
+        /* Dark purple glass */
+
+        /* Font Variables */
+        --font-rajdhani: 'Rajdhani', sans-serif;
+        --font-space-grotesk: 'Space Grotesk', sans-serif;
+    }
+
+    .dark {
+        --background: 265 48% 5%;
+        --foreground: 210 40% 98%;
+
+        --card: 265 48% 7%;
+        --card-foreground: 210 40% 98%;
+
+        --popover: 265 48% 5%;
+        --popover-foreground: 210 40% 98%;
+
+        --primary: 270 95% 65%;
+        --primary-foreground: 210 40% 98%;
+
+        --secondary: 290 80% 60%;
+        --secondary-foreground: 210 40% 98%;
+
+        --muted: 265 30% 15%;
+        --muted-foreground: 260 20% 65%;
+
+        --accent: 270 95% 65%;
+        --accent-foreground: 210 40% 98%;
+
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 210 40% 98%;
+
+        --border: 265 30% 15%;
+        --input: 265 30% 15%;
+        --ring: 270 95% 65%;
+    }
 }
 
 @layer base {
+    * {
+        border-color: hsl(var(--border));
+    }
+
     body {
-        @apply bg-[#030014] text-white overflow-x-hidden min-h-screen selection:bg-[#00f2ea] selection:text-black;
-        font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+        background-color: #000000;
+        color: hsl(var(--foreground));
+        /* Removed radial-gradient to allow NeuralBackground to show */
+        min-height: 100vh;
     }
 }
 
-@layer components {
+@layer utilities {
+    .font-sans {
+        font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
 
-    /* Premium Glass Effect - The Core of the New Design */
-    .glass-premium {
-        @apply bg-zinc-950/40 backdrop-blur-xl border border-white/5 shadow-2xl shadow-black/50;
+    .font-heading {
+        font-family: var(--font-rajdhani), sans-serif;
+        text-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+        /* Violet glow */
     }
 
     .glass-card {
-        @apply bg-zinc-900/30 backdrop-blur-lg border border-white/5 hover:border-white/10 transition-all duration-300;
+        background-color: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        background: linear-gradient(145deg, rgba(30, 27, 75, 0.6) 0%, rgba(11, 4, 22, 0.4) 100%);
+        /* Indigo to Void */
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
     }
 
-    .text-glow {
-        text-shadow: 0 0 10px rgba(0, 242, 234, 0.5);
+    .glass-premium {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.6) 0%, rgba(11, 4, 22, 0.8) 100%);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
     }
 
-    .text-glow-purple {
-        text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+    .glass-interactive {
+        background: rgba(15, 23, 42, 0.4);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+    }
+
+    .glass-interactive:hover {
+        background: rgba(30, 41, 59, 0.6);
+        border-color: rgba(139, 92, 246, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    .glass-panel {
+        background-color: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
     }
 }
 
-/* Animated Background Mesh */
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;
-    background:
-        radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.08), transparent 25%),
-        radial-gradient(circle at 85% 30%, rgba(0, 242, 234, 0.05), transparent 25%);
-    pointer-events: none;
+.text-glow {
+    text-shadow: 0 0 10px rgba(167, 139, 250, 0.6);
+    /* Violet-400 glow */
 }
 
-/* Custom Scrollbar */
+.glow-text {
+    text-shadow: 0 0 10px rgba(167, 139, 250, 0.6);
+}
+
+/* Custom Scrollbar for Webkit */
 ::-webkit-scrollbar {
     width: 6px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #030014;
+    background: rgba(11, 4, 22, 0.5);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #1f2937;
-    border-radius: 10px;
+    background: rgba(139, 92, 246, 0.3);
+    border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #374151;
-}
-
-/* Animations */
-@keyframes pulse-glow {
-
-    0%,
-    100% {
-        opacity: 1;
-        box-shadow: 0 0 10px rgba(0, 242, 234, 0.2);
-    }
-
-    50% {
-        opacity: 0.7;
-        box-shadow: 0 0 20px rgba(0, 242, 234, 0.4);
-    }
-}
-
-.animate-pulse-glow {
-    animation: pulse-glow 3s infinite;
+    background: rgba(139, 92, 246, 0.6);
 }

@@ -4,13 +4,14 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
     Heart, Thermometer, Wind, Droplets, Activity,
-    Clock, Calendar, TrendingUp, TrendingDown, Minus,
-    AlertCircle, CheckCircle
+    Clock, Calendar, CheckCircle, AlertTriangle
 } from 'lucide-react';
 import {
     LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
     AreaChart, Area
 } from 'recharts';
+import SpotlightCard from '@/components/ui/SpotlightCard';
+import ParticleBackground from '@/components/ui/ParticleBackground';
 
 interface VitalsPageProps {
     patient: {
@@ -30,9 +31,7 @@ interface VitalsPageProps {
 const generateVitalHistory = (currentValue: number, variance: number, count: number) => {
     return Array.from({ length: count }, (_, i) => {
         const hour = 24 - count + i;
-        // Generate a value that fluctuates but ends up near the current value
         const randomFactor = (Math.random() - 0.5) * variance;
-        // Biased drift towards current value
         const trend = (i / count) * (Math.random() * variance * 0.2);
         return {
             time: `${hour.toString().padStart(2, '0')}:00`,
@@ -51,7 +50,6 @@ export default function VitalsPage({ patient, vitals: currentVitals }: VitalsPag
     const tempHistory = generateVitalHistory(currentVitals.temperature, 0.8, 24);
     const respRateHistory = generateVitalHistory(currentVitals.respiratoryRate, 4, 24);
 
-    // BP History needs specific logic for two values
     const bpHistory = Array.from({ length: 24 }, (_, i) => {
         const hour = 24 - 24 + i;
         return {
@@ -64,60 +62,70 @@ export default function VitalsPage({ patient, vitals: currentVitals }: VitalsPag
     const vitalsCards = [
         {
             id: 'heartRate',
-            label: 'Heart Rate',
+            label: 'HEADS UP DISPLAY: HEART RATE',
+            shortLabel: 'Heart Rate',
             value: currentVitals.heartRate,
-            unit: 'bpm',
+            unit: 'BPM',
             icon: Heart,
-            color: '#ef4444',
-            bgColor: 'bg-red-50',
+            color: '#ef4444', // Red (Keep for critical)
+            bgColor: 'bg-red-500/10',
+            borderColor: 'border-red-500/20',
             status: currentVitals.heartRate > 100 ? 'high' : currentVitals.heartRate < 60 ? 'low' : 'normal',
-            range: '60-100 bpm',
+            range: '60-100 BPM',
             history: heartRateHistory
         },
         {
             id: 'bloodPressure',
-            label: 'Blood Pressure',
+            label: 'HEADS UP DISPLAY: BLOOD PRESSURE',
+            shortLabel: 'Blood Pressure',
             value: `${currentVitals.bloodPressure.systolic}/${currentVitals.bloodPressure.diastolic}`,
             unit: 'mmHg',
             icon: Activity,
-            color: '#3b82f6',
-            bgColor: 'bg-blue-50',
+            color: '#8b5cf6', // Violet
+            bgColor: 'bg-violet-500/10',
+            borderColor: 'border-violet-500/20',
             status: currentVitals.bloodPressure.systolic > 130 ? 'high' : 'normal',
             range: '<130/85 mmHg',
             history: bpHistory
         },
         {
             id: 'temperature',
-            label: 'Temperature',
+            label: 'HEADS UP DISPLAY: TEMPERATURE',
+            shortLabel: 'Temperature',
             value: currentVitals.temperature,
             unit: '°F',
             icon: Thermometer,
-            color: '#f59e0b',
-            bgColor: 'bg-orange-50',
+            color: '#d946ef', // Fuchsia
+            bgColor: 'bg-fuchsia-500/10',
+            borderColor: 'border-fuchsia-500/20',
             status: currentVitals.temperature > 99 ? 'high' : 'normal',
             range: '97-99°F',
             history: tempHistory
         },
         {
             id: 'spO2',
-            label: 'Oxygen Saturation',
+            label: 'HEADS UP DISPLAY: SPO2',
+            shortLabel: 'SpO2',
             value: currentVitals.spO2,
             unit: '%',
             icon: Droplets,
-            color: '#06b6d4',
-            bgColor: 'bg-cyan-50',
+            color: '#6366f1', // Indigo
+            bgColor: 'bg-indigo-500/10',
+            borderColor: 'border-indigo-500/20',
             status: currentVitals.spO2 < 95 ? 'low' : 'normal',
             range: '95-100%',
             history: spO2History
         },
         {
             id: 'respRate',
-            label: 'Respiratory Rate',
+            label: 'HEADS UP DISPLAY: RESPIRATORY',
+            shortLabel: 'Resp. Rate',
             value: currentVitals.respiratoryRate,
             unit: '/min',
             icon: Wind,
-            color: '#8b5cf6',
-            bgColor: 'bg-purple-50',
+            color: '#a855f7', // Purple
+            bgColor: 'bg-purple-500/10',
+            borderColor: 'border-purple-500/20',
             status: currentVitals.respiratoryRate > 20 ? 'high' : 'normal',
             range: '12-20/min',
             history: respRateHistory
@@ -127,152 +135,269 @@ export default function VitalsPage({ patient, vitals: currentVitals }: VitalsPag
     const selectedVitalData = vitalsCards.find(v => v.id === selectedVital);
 
     return (
-        <motion.div
-            key="vitals"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            className="space-y-6"
-        >
-            {/* Vital Cards Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                {vitalsCards.map((vital) => {
-                    const Icon = vital.icon;
-                    const isSelected = selectedVital === vital.id;
+        <div className="relative min-h-screen p-6">
+            <ParticleBackground />
 
-                    return (
-                        <motion.div
-                            key={vital.id}
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            onClick={() => setSelectedVital(vital.id)}
-                            className={`glass rounded-2xl p-4 cursor-pointer transition-all ${isSelected ? 'ring-2 ring-blue-500 shadow-lg' : ''
-                                }`}
-                        >
-                            <div className={`w-10 h-10 rounded-full ${vital.bgColor} flex items-center justify-center mb-3`}>
-                                <Icon className="w-5 h-5" style={{ color: vital.color }} />
-                            </div>
-                            <p className="text-sm text-slate-500">{vital.label}</p>
-                            <p className="text-2xl font-bold text-slate-800">{vital.value}</p>
-                            <p className="text-xs text-slate-400">{vital.unit}</p>
-                            <div className="mt-2 flex items-center gap-1">
-                                <CheckCircle className="w-3 h-3 text-green-500" />
-                                <span className="text-xs text-green-600">Normal</span>
-                            </div>
-                        </motion.div>
-                    );
-                })}
-            </div>
-
-            {/* Detailed Chart Section */}
-            <div className="grid grid-cols-12 gap-6">
-                <div className="col-span-12 lg:col-span-8">
-                    <div className="glass rounded-2xl p-6">
-                        <div className="flex items-center justify-between mb-6">
-                            <div>
-                                <h3 className="text-lg font-semibold text-slate-700">
-                                    {selectedVitalData?.label} History
-                                </h3>
-                                <p className="text-sm text-slate-500">Last {timeRange}</p>
-                            </div>
-                            <div className="flex gap-2">
-                                {['6h', '12h', '24h', '7d'].map((range) => (
-                                    <button
-                                        key={range}
-                                        onClick={() => setTimeRange(range)}
-                                        className={`px-3 py-1 rounded-lg text-sm transition-colors ${timeRange === range
-                                            ? 'bg-blue-600 text-white'
-                                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                                            }`}
-                                    >
-                                        {range}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="h-64">
-                            <ResponsiveContainer width="100%" height="100%">
-                                {selectedVital === 'bloodPressure' ? (
-                                    <LineChart data={bpHistory}>
-                                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                                        <XAxis dataKey="time" stroke="#94a3b8" fontSize={12} />
-                                        <YAxis stroke="#94a3b8" fontSize={12} domain={[60, 160]} />
-                                        <Tooltip />
-                                        <Line type="monotone" dataKey="systolic" stroke="#ef4444" strokeWidth={2} dot={false} name="Systolic" />
-                                        <Line type="monotone" dataKey="diastolic" stroke="#3b82f6" strokeWidth={2} dot={false} name="Diastolic" />
-                                    </LineChart>
-                                ) : (
-                                    <AreaChart data={selectedVitalData?.history || []}>
-                                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                                        <XAxis dataKey="time" stroke="#94a3b8" fontSize={12} />
-                                        <YAxis stroke="#94a3b8" fontSize={12} />
-                                        <Tooltip />
-                                        <Area
-                                            type="monotone"
-                                            dataKey="value"
-                                            stroke={selectedVitalData?.color}
-                                            fill={selectedVitalData?.color}
-                                            fillOpacity={0.2}
-                                            strokeWidth={2}
-                                        />
-                                    </AreaChart>
-                                )}
-                            </ResponsiveContainer>
-                        </div>
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="space-y-6 relative z-10"
+            >
+                {/* Header */}
+                <div className="flex items-center justify-between mb-8">
+                    <div>
+                        <h1 className="text-3xl font-bold text-white font-heading tracking-wider glow-text">
+                            VITALS MONITORING
+                        </h1>
+                        <p className="text-slate-400 font-mono text-sm mt-1">
+                            REAL-TIME BIOMETRIC DATA STREAM
+                        </p>
+                    </div>
+                    <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20">
+                        <span className="relative flex h-2 w-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
+                        </span>
+                        <span className="text-xs font-mono text-violet-400">SYSTEM ACTIVE</span>
                     </div>
                 </div>
 
-                {/* Stats Panel */}
-                <div className="col-span-12 lg:col-span-4 space-y-4">
-                    <div className="glass rounded-2xl p-6">
-                        <h4 className="font-semibold text-slate-700 mb-4">Statistics</h4>
-                        <div className="space-y-3">
-                            <div className="flex justify-between">
-                                <span className="text-slate-500">Average</span>
-                                <span className="font-semibold">{selectedVitalData?.value} {selectedVitalData?.unit}</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-slate-500">Min</span>
-                                <span className="font-semibold">68 {selectedVitalData?.unit}</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-slate-500">Max</span>
-                                <span className="font-semibold">78 {selectedVitalData?.unit}</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-slate-500">Normal Range</span>
-                                <span className="font-semibold text-green-600">{selectedVitalData?.range}</span>
-                            </div>
-                        </div>
-                    </div>
+                {/* Vital Cards Grid */}
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    {vitalsCards.map((vital) => {
+                        const Icon = vital.icon;
+                        const isSelected = selectedVital === vital.id;
 
-                    <div className="glass rounded-2xl p-6">
-                        <h4 className="font-semibold text-slate-700 mb-4">Alerts</h4>
-                        <div className="space-y-3">
-                            <div className="flex items-start gap-3 p-3 bg-green-50 rounded-lg">
-                                <CheckCircle className="w-5 h-5 text-green-500 mt-0.5" />
+                        return (
+                            <motion.div
+                                key={vital.id}
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.98 }}
+                                onClick={() => setSelectedVital(vital.id)}
+                            >
+                                <SpotlightCard
+                                    className={`p-4 cursor-pointer transition-all h-full border ${isSelected
+                                            ? `border-${vital.color.replace('#', '')} ring-1 ring-${vital.color.replace('#', '')}/50`
+                                            : 'border-white/10 hover:border-white/20'
+                                        }`}
+                                    spotlightColor={vital.color}
+                                >
+                                    <div className="flex flex-col h-full justify-between">
+                                        <div className="flex justify-between items-start mb-2">
+                                            <div className={`p-2 rounded-lg ${vital.bgColor} border ${vital.borderColor}`}>
+                                                <Icon className="w-5 h-5" style={{ color: vital.color }} />
+                                            </div>
+                                            {vital.status !== 'normal' && (
+                                                <AlertTriangle className="w-4 h-4 text-amber-500 animate-pulse" />
+                                            )}
+                                        </div>
+
+                                        <div>
+                                            <p className="text-xs text-slate-400 font-heading tracking-wide uppercase mb-1">
+                                                {vital.shortLabel}
+                                            </p>
+                                            <div className="flex items-baseline gap-1">
+                                                <p className="text-2xl font-bold text-white font-mono">
+                                                    {vital.value}
+                                                </p>
+                                                <p className="text-[10px] text-slate-500 font-mono">
+                                                    {vital.unit}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </SpotlightCard>
+                            </motion.div>
+                        );
+                    })}
+                </div>
+
+                {/* Detailed Chart Section */}
+                <div className="grid grid-cols-12 gap-6">
+                    <div className="col-span-12 lg:col-span-8">
+                        <SpotlightCard className="p-6 h-full border-white/10">
+                            <div className="flex items-center justify-between mb-6">
                                 <div>
-                                    <p className="text-sm font-medium text-green-800">All vitals normal</p>
-                                    <p className="text-xs text-green-600">No abnormalities detected</p>
+                                    <h3 className="text-xl font-bold text-white font-heading tracking-wide flex items-center gap-2">
+                                        <Activity className="w-5 h-5" style={{ color: selectedVitalData?.color }} />
+                                        {selectedVitalData?.label}
+                                    </h3>
+                                    <p className="text-xs text-slate-400 font-mono mt-1">
+                                        DATA GRAIN: {timeRange}
+                                    </p>
+                                </div>
+                                <div className="flex gap-1 bg-slate-900/50 p-1 rounded-lg border border-white/5">
+                                    {['6h', '12h', '24h', '7d'].map((range) => (
+                                        <button
+                                            key={range}
+                                            onClick={() => setTimeRange(range)}
+                                            className={`px-3 py-1 rounded-md text-xs font-mono transition-all ${timeRange === range
+                                                    ? 'bg-violet-500/20 text-violet-400 border border-violet-500/30 shadow-[0_0_10px_rgba(139,92,246,0.2)]'
+                                                    : 'text-slate-500 hover:text-slate-300 hover:bg-white/5'
+                                                }`}
+                                        >
+                                            {range}
+                                        </button>
+                                    ))}
                                 </div>
                             </div>
-                        </div>
+
+                            <div className="h-[300px] w-full">
+                                <ResponsiveContainer width="100%" height="100%">
+                                    {selectedVital === 'bloodPressure' ? (
+                                        <LineChart data={bpHistory}>
+                                            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                                            <XAxis
+                                                dataKey="time"
+                                                stroke="#475569"
+                                                fontSize={10}
+                                                tickLine={false}
+                                                axisLine={false}
+                                                fontFamily="monospace"
+                                            />
+                                            <YAxis
+                                                stroke="#475569"
+                                                fontSize={10}
+                                                domain={[60, 160]}
+                                                tickLine={false}
+                                                axisLine={false}
+                                                fontFamily="monospace"
+                                            />
+                                            <Tooltip
+                                                contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px' }}
+                                                itemStyle={{ fontFamily: 'monospace', fontSize: '12px' }}
+                                                labelStyle={{ fontFamily: 'monospace', color: '#94a3b8', marginBottom: '4px' }}
+                                            />
+                                            <Line
+                                                type="monotone"
+                                                dataKey="systolic"
+                                                stroke="#ef4444"
+                                                strokeWidth={2}
+                                                dot={false}
+                                                activeDot={{ r: 4, fill: '#ef4444', stroke: '#fff' }}
+                                                name="Systolic"
+                                                animationDuration={1500}
+                                            />
+                                            <Line
+                                                type="monotone"
+                                                dataKey="diastolic"
+                                                stroke="#8b5cf6"
+                                                strokeWidth={2}
+                                                dot={false}
+                                                activeDot={{ r: 4, fill: '#8b5cf6', stroke: '#fff' }}
+                                                name="Diastolic"
+                                                animationDuration={1500}
+                                            />
+                                        </LineChart>
+                                    ) : (
+                                        <AreaChart data={selectedVitalData?.history || []}>
+                                            <defs>
+                                                <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
+                                                    <stop offset="5%" stopColor={selectedVitalData?.color} stopOpacity={0.3} />
+                                                    <stop offset="95%" stopColor={selectedVitalData?.color} stopOpacity={0} />
+                                                </linearGradient>
+                                            </defs>
+                                            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                                            <XAxis
+                                                dataKey="time"
+                                                stroke="#475569"
+                                                fontSize={10}
+                                                tickLine={false}
+                                                axisLine={false}
+                                                fontFamily="monospace"
+                                            />
+                                            <YAxis
+                                                stroke="#475569"
+                                                fontSize={10}
+                                                tickLine={false}
+                                                axisLine={false}
+                                                domain={['auto', 'auto']}
+                                                fontFamily="monospace"
+                                            />
+                                            <Tooltip
+                                                contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px' }}
+                                                itemStyle={{ color: selectedVitalData?.color, fontFamily: 'monospace', fontSize: '12px' }}
+                                                labelStyle={{ fontFamily: 'monospace', color: '#94a3b8', marginBottom: '4px' }}
+                                            />
+                                            <Area
+                                                type="monotone"
+                                                dataKey="value"
+                                                stroke={selectedVitalData?.color}
+                                                fillOpacity={1}
+                                                fill="url(#colorValue)"
+                                                strokeWidth={2}
+                                                animationDuration={1500}
+                                            />
+                                        </AreaChart>
+                                    )}
+                                </ResponsiveContainer>
+                            </div>
+                        </SpotlightCard>
                     </div>
 
-                    <div className="glass rounded-2xl p-6">
-                        <h4 className="font-semibold text-slate-700 mb-4">Last Reading</h4>
-                        <div className="flex items-center gap-2 text-slate-500">
-                            <Clock className="w-4 h-4" />
-                            <span className="text-sm">2 minutes ago</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-slate-500 mt-2">
-                            <Calendar className="w-4 h-4" />
-                            <span className="text-sm">Continuous monitoring active</span>
-                        </div>
+                    {/* Stats Panel */}
+                    <div className="col-span-12 lg:col-span-4 space-y-4">
+                        <SpotlightCard className="p-6 border-white/10">
+                            <h4 className="font-heading tracking-wide text-white mb-4 flex items-center gap-2">
+                                <Activity className="w-4 h-4 text-violet-400" />
+                                STATISTICS
+                            </h4>
+                            <div className="space-y-4">
+                                <div className="flex justify-between items-center p-3 rounded-lg bg-white/5 border border-white/5">
+                                    <span className="text-slate-400 text-xs font-mono uppercase">Current</span>
+                                    <span className="font-mono font-bold text-white text-lg">
+                                        {selectedVitalData?.value} <span className="text-xs text-slate-500">{selectedVitalData?.unit}</span>
+                                    </span>
+                                </div>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div className="p-3 rounded-lg bg-white/5 border border-white/5">
+                                        <span className="text-slate-400 text-xs font-mono uppercase block mb-1">Min</span>
+                                        <span className="font-mono font-bold text-white">68</span>
+                                    </div>
+                                    <div className="p-3 rounded-lg bg-white/5 border border-white/5">
+                                        <span className="text-slate-400 text-xs font-mono uppercase block mb-1">Max</span>
+                                        <span className="font-mono font-bold text-white">78</span>
+                                    </div>
+                                </div>
+                                <div className="p-3 rounded-lg bg-white/5 border border-white/5">
+                                    <span className="text-slate-400 text-xs font-mono uppercase block mb-1">Normal Range</span>
+                                    <span className="font-mono font-bold text-emerald-400">{selectedVitalData?.range}</span>
+                                </div>
+                            </div>
+                        </SpotlightCard>
+
+                        <SpotlightCard className="p-6 border-white/10">
+                            <h4 className="font-heading tracking-wide text-white mb-4 flex items-center gap-2">
+                                <AlertTriangle className="w-4 h-4 text-amber-400" />
+                                SYSTEM ALERTS
+                            </h4>
+                            <div className="space-y-3">
+                                <div className="flex items-start gap-3 p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+                                    <CheckCircle className="w-5 h-5 text-emerald-400 mt-0.5" />
+                                    <div>
+                                        <p className="text-sm font-bold text-emerald-400 font-mono">VITALS STABLE</p>
+                                        <p className="text-xs text-emerald-400/70 font-mono mt-1">No anomalies detected in current stream.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </SpotlightCard>
+
+                        <SpotlightCard className="p-6 border-white/10">
+                            <h4 className="font-heading tracking-wide text-white mb-4">SYNC STATUS</h4>
+                            <div className="space-y-3">
+                                <div className="flex items-center gap-3 text-slate-400">
+                                    <Clock className="w-4 h-4 text-violet-400" />
+                                    <span className="text-xs font-mono">LAST SYNC: 2S AGO</span>
+                                </div>
+                                <div className="flex items-center gap-3 text-slate-400">
+                                    <Calendar className="w-4 h-4 text-violet-400" />
+                                    <span className="text-xs font-mono">SESSION ID: #8X-92</span>
+                                </div>
+                            </div>
+                        </SpotlightCard>
                     </div>
                 </div>
-            </div>
-        </motion.div>
+            </motion.div>
+        </div>
     );
 }

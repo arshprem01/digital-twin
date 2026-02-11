@@ -2,7 +2,7 @@
 
 import { useState, Suspense } from 'react';
 import { motion } from 'framer-motion';
-import { Brain, Heart, Eye, Maximize2, RotateCcw, ZoomIn, ZoomOut, Info, CheckCircle, AlertTriangle } from 'lucide-react';
+import { Brain, Heart, Eye, Maximize2, RotateCcw, ZoomIn, ZoomOut, Info, CheckCircle, AlertTriangle, Minimize2 } from 'lucide-react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Html, Environment } from '@react-three/drei';
 import * as THREE from 'three';
@@ -134,29 +134,29 @@ export default function AnatomyPage({ patient }: AnatomyPageProps) {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
-            className={`space-y-6 ${isMaximized ? 'fixed inset-4 z-50 bg-white shadow-2xl rounded-3xl p-6 overflow-y-auto' : ''}`}
+            className={`space-y-6 ${isMaximized ? 'fixed inset-4 z-50 bg-slate-900/95 backdrop-blur-xl shadow-2xl rounded-3xl p-6 overflow-y-auto border border-slate-800' : ''}`}
         >
             {/* Header Controls */}
             <div className="flex items-center justify-between">
                 <div className="flex gap-2">
                     <button
                         onClick={() => setViewMode('3d')}
-                        className={`px-4 py-2 rounded-lg font-medium transition-colors ${viewMode === '3d' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        className={`px-4 py-2 rounded-lg font-medium transition-colors ${viewMode === '3d' ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20' : 'bg-slate-800/50 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
                             }`}
                     >
                         3D Model
                     </button>
                     <button
                         onClick={() => setViewMode('systems')}
-                        className={`px-4 py-2 rounded-lg font-medium transition-colors ${viewMode === 'systems' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        className={`px-4 py-2 rounded-lg font-medium transition-colors ${viewMode === 'systems' ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20' : 'bg-slate-800/50 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
                             }`}
                     >
                         Body Systems
                     </button>
                 </div>
                 {isMaximized && (
-                    <button onClick={() => setIsMaximized(false)} className="p-2 bg-slate-100 rounded-full hover:bg-slate-200">
-                        <Maximize2 className="w-5 h-5 text-slate-600" />
+                    <button onClick={() => setIsMaximized(false)} className="p-2 bg-slate-800 rounded-full hover:bg-slate-700 text-slate-400 hover:text-slate-200 transition-colors">
+                        <Minimize2 className="w-5 h-5" />
                     </button>
                 )}
             </div>
@@ -165,25 +165,25 @@ export default function AnatomyPage({ patient }: AnatomyPageProps) {
                 {/* Main View Area */}
                 <div className="col-span-12 lg:col-span-8 h-full flex flex-col">
                     {viewMode === '3d' ? (
-                        <div className={`glass rounded-2xl p-6 flex flex-col ${isMaximized ? 'flex-grow' : 'h-[500px]'}`}>
+                        <div className={`glass-premium rounded-2xl p-6 flex flex-col ${isMaximized ? 'flex-grow' : 'h-[500px]'}`}>
                             <div className="flex items-center justify-between mb-4">
-                                <h3 className="text-lg font-semibold text-slate-700">Interactive Anatomy Model</h3>
+                                <h3 className="text-lg font-semibold text-slate-200">Interactive Anatomy Model</h3>
                                 <div className="flex gap-2">
-                                    <button onClick={handleZoomIn} className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors">
-                                        <ZoomIn className="w-4 h-4 text-slate-600" />
+                                    <button onClick={handleZoomIn} className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700 transition-colors border border-slate-700/50">
+                                        <ZoomIn className="w-4 h-4 text-slate-400" />
                                     </button>
-                                    <button onClick={handleZoomOut} className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors">
-                                        <ZoomOut className="w-4 h-4 text-slate-600" />
+                                    <button onClick={handleZoomOut} className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700 transition-colors border border-slate-700/50">
+                                        <ZoomOut className="w-4 h-4 text-slate-400" />
                                     </button>
-                                    <button onClick={handleReset} className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors">
-                                        <RotateCcw className="w-4 h-4 text-slate-600" />
+                                    <button onClick={handleReset} className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700 transition-colors border border-slate-700/50">
+                                        <RotateCcw className="w-4 h-4 text-slate-400" />
                                     </button>
-                                    <button onClick={() => setIsMaximized(!isMaximized)} className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors">
-                                        <Maximize2 className="w-4 h-4 text-slate-600" />
+                                    <button onClick={() => setIsMaximized(!isMaximized)} className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700 transition-colors border border-slate-700/50">
+                                        <Maximize2 className="w-4 h-4 text-slate-400" />
                                     </button>
                                 </div>
                             </div>
-                            <div className="anatomy-canvas flex-grow w-full rounded-xl overflow-hidden relative">
+                            <div className="anatomy-canvas flex-grow w-full rounded-xl overflow-hidden relative bg-slate-950/30 border border-slate-800/50">
                                 <Canvas camera={{ position: [0, 0.5, 3], fov: 50 }}>
                                     <Suspense fallback={null}>
                                         <ambientLight intensity={0.5} />
@@ -196,7 +196,7 @@ export default function AnatomyPage({ patient }: AnatomyPageProps) {
                                     </Suspense>
                                 </Canvas>
                                 {/* Overlay instruction */}
-                                <div className="absolute bottom-4 left-4 bg-black/50 text-white text-xs px-3 py-1 rounded-full backdrop-blur-sm pointer-events-none">
+                                <div className="absolute bottom-4 left-4 bg-slate-900/80 text-slate-300 text-xs px-3 py-1 rounded-full backdrop-blur-sm pointer-events-none border border-slate-700">
                                     Left Click to Rotate • Right Click to Pan • Scroll to Zoom
                                 </div>
                             </div>
@@ -207,11 +207,11 @@ export default function AnatomyPage({ patient }: AnatomyPageProps) {
                                     <button
                                         key={organ.name}
                                         onClick={() => setSelectedOrgan(organ.name)}
-                                        className={`px-3 py-1.5 rounded-full text-sm transition-colors ${selectedOrgan === organ.name
-                                            ? 'text-white'
-                                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                        className={`px-3 py-1.5 rounded-full text-sm transition-all ${selectedOrgan === organ.name
+                                            ? 'text-white shadow-lg opacity-100 scale-105'
+                                            : 'bg-slate-800/50 text-slate-400 hover:bg-slate-700 hover:text-slate-200 border border-slate-700/50'
                                             }`}
-                                        style={selectedOrgan === organ.name ? { backgroundColor: organ.color } : {}}
+                                        style={selectedOrgan === organ.name ? { backgroundColor: organ.color, boxShadow: `0 0 10px ${organ.color}40` } : {}}
                                     >
                                         {organ.name.charAt(0).toUpperCase() + organ.name.slice(1)}
                                     </button>
@@ -219,33 +219,33 @@ export default function AnatomyPage({ patient }: AnatomyPageProps) {
                             </div>
                         </div>
                     ) : (
-                        <div className="glass rounded-2xl p-6 h-full overflow-y-auto">
+                        <div className="glass-premium rounded-2xl p-6 h-full overflow-y-auto custom-scrollbar">
                             <div className="flex items-center justify-between mb-6">
-                                <h3 className="text-xl font-bold text-slate-700">Detailed Body Systems</h3>
-                                <span className="text-sm text-slate-500">Comprehensive Analysis</span>
+                                <h3 className="text-xl font-bold text-slate-200">Detailed Body Systems</h3>
+                                <span className="text-sm text-slate-400">Comprehensive Analysis</span>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {systems.map((system) => {
                                     const Icon = system.icon;
                                     return (
-                                        <div key={system.name} className="p-4 bg-slate-50 rounded-xl border border-slate-100 hover:border-slate-300 transition-all hover:shadow-md cursor-pointer group">
+                                        <div key={system.name} className="p-4 bg-slate-800/40 rounded-xl border border-slate-700/50 hover:border-slate-600 hover:bg-slate-800/60 transition-all hover:shadow-lg cursor-pointer group">
                                             <div className="flex items-center justify-between mb-3">
                                                 <div className="flex items-center gap-3">
-                                                    <div className={`p-2 rounded-lg bg-white shadow-sm ${system.color}`}>
+                                                    <div className={`p-2 rounded-lg bg-slate-900/50 shadow-sm border border-slate-700 ${system.color}`}>
                                                         <Icon className="w-5 h-5" />
                                                     </div>
-                                                    <h4 className="font-semibold text-slate-800">{system.name}</h4>
+                                                    <h4 className="font-semibold text-slate-200">{system.name}</h4>
                                                 </div>
                                                 {system.status === 'healthy' || system.status === 'good' ? (
-                                                    <CheckCircle className="w-5 h-5 text-green-500" />
+                                                    <CheckCircle className="w-5 h-5 text-emerald-500" />
                                                 ) : (
-                                                    <AlertTriangle className="w-5 h-5 text-yellow-500" />
+                                                    <AlertTriangle className="w-5 h-5 text-amber-500" />
                                                 )}
                                             </div>
-                                            <p className="text-sm text-slate-600 mb-3">{system.details}</p>
+                                            <p className="text-sm text-slate-400 mb-3">{system.details}</p>
                                             <div className="flex flex-wrap gap-2">
                                                 {system.organs.map(organ => (
-                                                    <span key={organ} className="px-2 py-0.5 bg-white text-slate-500 text-xs rounded border border-slate-200">
+                                                    <span key={organ} className="px-2 py-0.5 bg-slate-900/50 text-slate-400 text-xs rounded border border-slate-700/50 group-hover:border-slate-600 transition-colors">
                                                         {organ}
                                                     </span>
                                                 ))}
@@ -268,37 +268,37 @@ export default function AnatomyPage({ patient }: AnatomyPageProps) {
                                     key={selectedOrgan}
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className="glass rounded-2xl p-6"
+                                    className="glass-premium rounded-2xl p-6"
                                 >
                                     <div className="flex items-center justify-between mb-4">
-                                        <h3 className="text-lg font-semibold text-slate-700 capitalize">{selectedOrgan}</h3>
-                                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${selectedOrganStatus === 'Healthy' ? 'bg-green-100 text-green-700' :
-                                            'bg-yellow-100 text-yellow-700'
+                                        <h3 className="text-lg font-semibold text-slate-200 capitalize">{selectedOrgan}</h3>
+                                        <span className={`px-3 py-1 rounded-full text-xs font-medium border ${selectedOrganStatus === 'Healthy' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
+                                            'bg-amber-500/10 text-amber-400 border-amber-500/20'
                                             }`}>
                                             {selectedOrganStatus}
                                         </span>
                                     </div>
 
-                                    <p className="text-sm text-slate-600 mb-4">{selectedOrganDetails.description}</p>
+                                    <p className="text-sm text-slate-400 mb-4">{selectedOrganDetails.description}</p>
 
                                     <div className="space-y-3">
                                         {selectedOrganDetails.metrics.map((metric) => (
-                                            <div key={metric.label} className="flex justify-between items-center p-2 bg-slate-50 rounded-lg">
+                                            <div key={metric.label} className="flex justify-between items-center p-3 bg-slate-800/40 rounded-lg border border-slate-700/30">
                                                 <span className="text-sm text-slate-500">{metric.label}</span>
-                                                <span className="font-semibold text-slate-800">{metric.value}</span>
+                                                <span className="font-semibold text-slate-200">{metric.value}</span>
                                             </div>
                                         ))}
                                     </div>
-                                    <div className="mt-4 pt-4 border-t border-slate-100">
-                                        <button className="w-full py-2 bg-slate-100 text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
+                                    <div className="mt-4 pt-4 border-t border-slate-700/50">
+                                        <button className="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-2 border border-slate-700 hover:border-slate-600">
                                             <Info className="w-4 h-4" />
                                             View Full Report
                                         </button>
                                     </div>
                                 </motion.div>
                             ) : (
-                                <div className="glass rounded-2xl p-8 flex flex-col items-center justify-center text-center text-slate-400 min-h-[200px]">
-                                    <Info className="w-8 h-8 mb-2 opacity-50" />
+                                <div className="glass-premium rounded-2xl p-8 flex flex-col items-center justify-center text-center text-slate-500 min-h-[200px]">
+                                    <Info className="w-8 h-8 mb-2 opacity-30" />
                                     <p>Select an organ from the model or list to view detailed metrics.</p>
                                 </div>
                             )}
@@ -306,28 +306,28 @@ export default function AnatomyPage({ patient }: AnatomyPageProps) {
                     )}
 
                     {/* Show quick system status summary always, but smaller version if in systems mode */}
-                    <div className="glass rounded-2xl p-6">
-                        <h4 className="font-semibold text-slate-700 mb-4">System Status</h4>
-                        <div className="space-y-2 max-h-[300px] overflow-y-auto pr-2">
+                    <div className="glass-premium rounded-2xl p-6">
+                        <h4 className="font-semibold text-slate-200 mb-4">System Status</h4>
+                        <div className="space-y-2 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
                             {systems.map((system) => {
                                 const Icon = system.icon;
                                 return (
-                                    <div key={system.name} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">
+                                    <div key={system.name} className="flex items-center justify-between p-3 bg-slate-800/30 rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer border border-transparent hover:border-slate-700">
                                         <div className="flex items-center gap-3">
-                                            <div className={`p-1.5 rounded-md ${system.color.replace('text-', 'bg-').replace('500', '100')}`}>
+                                            <div className={`p-1.5 rounded-md bg-opacity-10 ${system.color.replace('text-', 'bg-')}`}>
                                                 <Icon className={`w-4 h-4 ${system.color}`} />
                                             </div>
-                                            <span className="text-sm font-medium text-slate-700">{system.name}</span>
+                                            <span className="text-sm font-medium text-slate-300">{system.name}</span>
                                         </div>
                                         {system.status === 'healthy' || system.status === 'good' ? (
                                             <div className="flex items-center gap-2">
-                                                <span className="text-xs text-green-600 font-medium hidden sm:inline">Normal</span>
-                                                <CheckCircle className="w-4 h-4 text-green-500" />
+                                                <span className="text-xs text-emerald-500 font-medium hidden sm:inline">Normal</span>
+                                                <CheckCircle className="w-4 h-4 text-emerald-500" />
                                             </div>
                                         ) : (
                                             <div className="flex items-center gap-2">
-                                                <span className="text-xs text-yellow-600 font-medium hidden sm:inline">Check</span>
-                                                <AlertTriangle className="w-4 h-4 text-yellow-500" />
+                                                <span className="text-xs text-amber-500 font-medium hidden sm:inline">Check</span>
+                                                <AlertTriangle className="w-4 h-4 text-amber-500" />
                                             </div>
                                         )}
                                     </div>

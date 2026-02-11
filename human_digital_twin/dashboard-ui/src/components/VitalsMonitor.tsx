@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Activity, Heart, Wind, Droplets } from 'lucide-react';
 import { LineChart, Line, ResponsiveContainer, YAxis } from 'recharts';
+import SpotlightCard from '@/components/ui/SpotlightCard';
 
 interface VitalsMonitorProps {
     vitals: {
@@ -17,7 +18,7 @@ interface VitalsMonitorProps {
 
 // Sparkline Component
 const Sparkline = ({ data, color }: { data: any[], color: string }) => (
-    <div className="h-12 w-24">
+    <div className="h-10 w-20">
         <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data}>
                 <YAxis domain={['dataMin - 5', 'dataMax + 5']} hide />
@@ -50,7 +51,9 @@ export default function VitalsMonitor({ vitals }: VitalsMonitorProps) {
             value: vitals.heartRate,
             unit: 'bpm',
             icon: Heart,
-            color: '#ef4444', // Red
+            color: '#0DB8D3', // Cyan
+            bgColor: 'bg-cyan-500/10',
+            borderColor: 'border-cyan-500/20',
             data: generateMockHistory(vitals.heartRate)
         },
         {
@@ -59,8 +62,10 @@ export default function VitalsMonitor({ vitals }: VitalsMonitorProps) {
             value: `${vitals.bloodPressure.systolic}/${vitals.bloodPressure.diastolic}`,
             unit: 'mmHg',
             icon: Activity,
-            color: '#8b5cf6', // Violet
-            data: generateMockHistory(vitals.bloodPressure.systolic) // Graphing systolic
+            color: '#1B7FDC', // Ocean Blue
+            bgColor: 'bg-blue-500/10',
+            borderColor: 'border-blue-500/20',
+            data: generateMockHistory(vitals.bloodPressure.systolic)
         },
         {
             id: 'spo2',
@@ -68,7 +73,9 @@ export default function VitalsMonitor({ vitals }: VitalsMonitorProps) {
             value: vitals.spO2,
             unit: '%',
             icon: Droplets,
-            color: '#06b6d4', // Cyan
+            color: '#065B98', // Deep Blue
+            bgColor: 'bg-indigo-500/10',
+            borderColor: 'border-indigo-500/20',
             data: generateMockHistory(vitals.spO2)
         },
         {
@@ -77,7 +84,9 @@ export default function VitalsMonitor({ vitals }: VitalsMonitorProps) {
             value: vitals.respiratoryRate,
             unit: 'br/min',
             icon: Wind,
-            color: '#84cc16', // Lime
+            color: '#a5f3fc', // Very Light Cyan
+            bgColor: 'bg-cyan-200/10',
+            borderColor: 'border-cyan-200/20',
             data: generateMockHistory(vitals.respiratoryRate)
         }
     ];
@@ -93,33 +102,47 @@ export default function VitalsMonitor({ vitals }: VitalsMonitorProps) {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1 }}
-                        className="glass-card rounded-2xl p-4 flex flex-col justify-between group h-40"
                     >
-                        <div className="flex justify-between items-start">
-                            <div className="flex items-center gap-2">
-                                <div className={`p-1.5 rounded-lg bg-zinc-950/50 border border-white/5`}>
-                                    <Icon className="w-4 h-4" style={{ color: metric.color }} />
+                        <SpotlightCard
+                            className="p-5 flex flex-col justify-between group h-40 hover:shadow-lg transition-all duration-300 border border-white/5"
+                            spotlightColor={metric.color + '20'}
+                        >
+                            <div className="flex justify-between items-start">
+                                <div className="flex items-center gap-2">
+                                    <div className={`p-2 rounded-xl ${metric.bgColor} border ${metric.borderColor} transition-colors`}>
+                                        <Icon className="w-4 h-4" style={{ color: metric.color }} />
+                                    </div>
+                                    <span className="text-sm font-medium text-slate-400 group-hover:text-slate-300 transition-colors font-heading">
+                                        {metric.label}
+                                    </span>
                                 </div>
-                                <span className="text-sm font-medium text-zinc-400">{metric.label}</span>
+                                {/* Live Indicator */}
+                                <span className="flex h-2 w-2 relative">
+                                    <span
+                                        className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                                        style={{ backgroundColor: metric.color }}
+                                    />
+                                    <span
+                                        className="relative inline-flex rounded-full h-2 w-2"
+                                        style={{ backgroundColor: metric.color }}
+                                    />
+                                </span>
                             </div>
-                            {/* Live Indicator */}
-                            <span className="flex h-2 w-2 relative">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: metric.color }}></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2" style={{ backgroundColor: metric.color }}></span>
-                            </span>
-                        </div>
 
-                        <div className="flex items-end justify-between mt-4">
-                            <div>
-                                <div className="text-3xl font-bold text-white font-[Outfit] tracking-tight">
-                                    {metric.value}
-                                    <span className="text-xs text-zinc-500 font-normal ml-1 mb-1 inline-block">{metric.unit}</span>
+                            <div className="flex items-end justify-between mt-4">
+                                <div>
+                                    <div className="text-3xl font-bold text-white tracking-tight font-heading">
+                                        {metric.value}
+                                        <span className="text-xs text-slate-500 font-normal ml-1 mb-1 inline-block font-sans">
+                                            {metric.unit}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
 
-                            {/* Sparkline Graph */}
-                            <Sparkline data={metric.data} color={metric.color} />
-                        </div>
+                                {/* Sparkline Graph */}
+                                <Sparkline data={metric.data} color={metric.color} />
+                            </div>
+                        </SpotlightCard>
                     </motion.div>
                 );
             })}

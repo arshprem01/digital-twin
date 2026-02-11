@@ -148,21 +148,21 @@ export default function ReportsPage({ patient }: ReportsPageProps) {
                 {/* Quick Stats */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
-                        { label: 'Total Reports', value: reports.length, icon: FileText, color: 'bg-blue-100 text-blue-600' },
-                        { label: 'This Month', value: reports.filter(r => r.date.startsWith(new Date().toISOString().slice(0, 7))).length, icon: Calendar, color: 'bg-green-100 text-green-600' },
-                        { label: 'Pending', value: reports.filter(r => r.status === 'pending').length, icon: Clock, color: 'bg-orange-100 text-orange-600' },
-                        { label: 'Completed', value: reports.filter(r => r.status === 'completed').length, icon: CheckCircle, color: 'bg-purple-100 text-purple-600' },
+                        { label: 'Total Reports', value: reports.length, icon: FileText, color: 'bg-blue-500/10 text-blue-400' },
+                        { label: 'This Month', value: reports.filter(r => r.date.startsWith(new Date().toISOString().slice(0, 7))).length, icon: Calendar, color: 'bg-emerald-500/10 text-emerald-400' },
+                        { label: 'Pending', value: reports.filter(r => r.status === 'pending').length, icon: Clock, color: 'bg-indigo-500/10 text-indigo-400' },
+                        { label: 'Completed', value: reports.filter(r => r.status === 'completed').length, icon: CheckCircle, color: 'bg-purple-500/10 text-purple-400' },
                     ].map((stat) => {
                         const Icon = stat.icon;
                         return (
-                            <div key={stat.label} className="glass rounded-2xl p-4">
+                            <div key={stat.label} className="glass-card rounded-2xl p-4">
                                 <div className="flex items-center gap-3">
                                     <div className={`w-10 h-10 rounded-full ${stat.color.split(' ')[0]} flex items-center justify-center`}>
                                         <Icon className={`w-5 h-5 ${stat.color.split(' ')[1]}`} />
                                     </div>
                                     <div>
-                                        <p className="text-sm text-slate-500">{stat.label}</p>
-                                        <p className="text-2xl font-bold text-slate-800">{stat.value}</p>
+                                        <p className="text-sm text-slate-400">{stat.label}</p>
+                                        <p className="text-2xl font-bold text-white">{stat.value}</p>
                                     </div>
                                 </div>
                             </div>
@@ -173,9 +173,9 @@ export default function ReportsPage({ patient }: ReportsPageProps) {
                 <div className="grid grid-cols-12 gap-6">
                     {/* Reports List */}
                     <div className="col-span-12 lg:col-span-8">
-                        <div className="glass rounded-2xl p-6">
+                        <div className="glass-card rounded-2xl p-6">
                             <div className="flex items-center justify-between mb-6">
-                                <h3 className="text-lg font-semibold text-slate-700">Health Reports</h3>
+                                <h3 className="text-lg font-semibold text-white">Health Reports</h3>
                                 <button
                                     onClick={() => generateReport('health', 'Health Summary Report')}
                                     disabled={isGenerating}
@@ -199,13 +199,13 @@ export default function ReportsPage({ patient }: ReportsPageProps) {
                                         placeholder="Search reports..."
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
-                                        className="w-full pl-10 pr-4 py-2.5 bg-slate-50 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                        className="w-full pl-10 pr-4 py-2.5 bg-black/50 rounded-xl border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-slate-600"
                                     />
                                 </div>
                                 <select
                                     value={filterType}
                                     onChange={(e) => setFilterType(e.target.value)}
-                                    className="px-4 py-2.5 bg-slate-50 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    className="px-4 py-2.5 bg-black/50 rounded-xl border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                                 >
                                     <option value="all">All Types</option>
                                     <option value="health">Health Summary</option>
@@ -225,41 +225,41 @@ export default function ReportsPage({ patient }: ReportsPageProps) {
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: index * 0.05 }}
                                             className={`p-4 rounded-xl cursor-pointer transition-all ${selectedReport === report.id
-                                                ? 'bg-blue-50 ring-2 ring-blue-200'
-                                                : 'bg-slate-50 hover:bg-slate-100'
+                                                ? 'bg-blue-500/20 ring-1 ring-blue-500/50'
+                                                : 'bg-white/5 hover:bg-white/10'
                                                 }`}
                                         >
                                             <div className="flex items-center justify-between">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
-                                                        <FileText className="w-5 h-5 text-blue-600" />
+                                                    <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
+                                                        <FileText className="w-5 h-5 text-blue-400" />
                                                     </div>
                                                     <div>
-                                                        <p className="font-medium text-slate-800">{report.title}</p>
-                                                        <p className="text-sm text-slate-500">{report.date} • {report.sections.length} sections</p>
+                                                        <p className="font-medium text-white">{report.title}</p>
+                                                        <p className="text-sm text-slate-400">{report.date} • {report.sections.length} sections</p>
                                                     </div>
                                                 </div>
                                                 <div className="flex items-center gap-2">
                                                     <button
                                                         onClick={() => { setViewingReport(report); setShowReportModal(true); }}
-                                                        className="p-2 hover:bg-blue-100 rounded-lg transition-colors"
+                                                        className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                                                         title="View"
                                                     >
-                                                        <Eye className="w-4 h-4 text-blue-600" />
+                                                        <Eye className="w-4 h-4 text-blue-400" />
                                                     </button>
                                                     <button
                                                         onClick={() => exportReport(report, 'txt')}
-                                                        className="p-2 hover:bg-green-100 rounded-lg transition-colors"
+                                                        className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                                                         title="Download"
                                                     >
-                                                        <Download className="w-4 h-4 text-green-600" />
+                                                        <Download className="w-4 h-4 text-emerald-400" />
                                                     </button>
                                                     <button
                                                         onClick={() => deleteReport(report.id)}
-                                                        className="p-2 hover:bg-red-100 rounded-lg transition-colors"
+                                                        className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                                                         title="Delete"
                                                     >
-                                                        <X className="w-4 h-4 text-red-500" />
+                                                        <X className="w-4 h-4 text-red-400" />
                                                     </button>
                                                 </div>
                                             </div>
@@ -267,9 +267,9 @@ export default function ReportsPage({ patient }: ReportsPageProps) {
                                     ))
                                 ) : (
                                     <div className="text-center py-12 text-slate-500">
-                                        <FileText className="w-12 h-12 mx-auto mb-4 text-slate-300" />
-                                        <p className="text-lg font-medium text-slate-600">No reports generated</p>
-                                        <p className="text-sm">Click "Generate Report" or use Quick Generate to create your first report.</p>
+                                        <FileText className="w-12 h-12 mx-auto mb-4 text-slate-600" />
+                                        <p className="text-lg font-medium text-slate-400">No reports generated</p>
+                                        <p className="text-sm text-slate-500">Click "Generate Report" or use Quick Generate to create your first report.</p>
                                     </div>
                                 )}
                             </div>
@@ -279,35 +279,35 @@ export default function ReportsPage({ patient }: ReportsPageProps) {
                     {/* Side Panel */}
                     <div className="col-span-12 lg:col-span-4 space-y-4">
                         {/* Patient Summary Card */}
-                        <div className="glass rounded-2xl p-6">
-                            <h4 className="font-semibold text-slate-700 mb-4">Patient Information</h4>
+                        <div className="glass-card rounded-2xl p-6">
+                            <h4 className="font-semibold text-white mb-4">Patient Information</h4>
                             <div className="space-y-3">
                                 <div className="flex justify-between">
-                                    <span className="text-slate-500">Name</span>
-                                    <span className="font-medium text-slate-800">{patient.name}</span>
+                                    <span className="text-slate-400">Name</span>
+                                    <span className="font-medium text-white">{patient.name}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-slate-500">Age</span>
-                                    <span className="font-medium text-slate-800">{patient.age} years</span>
+                                    <span className="text-slate-400">Age</span>
+                                    <span className="font-medium text-white">{patient.age} years</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-slate-500">Gender</span>
-                                    <span className="font-medium text-slate-800">{patient.gender}</span>
+                                    <span className="text-slate-400">Gender</span>
+                                    <span className="font-medium text-white">{patient.gender}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-slate-500">Blood Type</span>
-                                    <span className="font-medium text-slate-800">{patient.bloodType}</span>
+                                    <span className="text-slate-400">Blood Type</span>
+                                    <span className="font-medium text-white">{patient.bloodType}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-slate-500">Last Checkup</span>
-                                    <span className="font-medium text-slate-800">{patient.lastCheckup}</span>
+                                    <span className="text-slate-400">Last Checkup</span>
+                                    <span className="font-medium text-white">{patient.lastCheckup}</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Quick Generate */}
-                        <div className="glass rounded-2xl p-6">
-                            <h4 className="font-semibold text-slate-700 mb-4">Quick Generate</h4>
+                        <div className="glass-card rounded-2xl p-6">
+                            <h4 className="font-semibold text-white mb-4">Quick Generate</h4>
                             <div className="space-y-2">
                                 {quickGenerateOptions.map((action) => {
                                     const Icon = action.icon;
@@ -316,16 +316,16 @@ export default function ReportsPage({ patient }: ReportsPageProps) {
                                             key={action.label}
                                             onClick={() => generateReport(action.type, action.label)}
                                             disabled={isGenerating}
-                                            className="w-full flex items-center justify-between p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors disabled:opacity-50"
+                                            className="w-full flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors disabled:opacity-50"
                                         >
                                             <div className="flex items-center gap-3">
-                                                <Icon className="w-5 h-5 text-slate-600" />
-                                                <span className="text-sm font-medium text-slate-700">{action.label}</span>
+                                                <Icon className="w-5 h-5 text-slate-400" />
+                                                <span className="text-sm font-medium text-slate-200">{action.label}</span>
                                             </div>
                                             {isGenerating ? (
-                                                <Loader2 className="w-4 h-4 text-slate-400 animate-spin" />
+                                                <Loader2 className="w-4 h-4 text-slate-500 animate-spin" />
                                             ) : (
-                                                <ChevronRight className="w-4 h-4 text-slate-400" />
+                                                <ChevronRight className="w-4 h-4 text-slate-500" />
                                             )}
                                         </button>
                                     );
@@ -334,8 +334,8 @@ export default function ReportsPage({ patient }: ReportsPageProps) {
                         </div>
 
                         {/* Export Options */}
-                        <div className="glass rounded-2xl p-6">
-                            <h4 className="font-semibold text-slate-700 mb-4">Export All Data</h4>
+                        <div className="glass-card rounded-2xl p-6">
+                            <h4 className="font-semibold text-white mb-4">Export All Data</h4>
                             <div className="flex gap-2">
                                 <button
                                     onClick={() => {
@@ -361,7 +361,7 @@ export default function ReportsPage({ patient }: ReportsPageProps) {
                                         a.download = `reports_${new Date().toISOString().split('T')[0]}.csv`;
                                         a.click();
                                     }}
-                                    className="flex-1 py-2 bg-green-600 text-white rounded-lg text-sm hover:bg-green-700 transition-colors"
+                                    className="flex-1 py-2 bg-emerald-600 text-white rounded-lg text-sm hover:bg-emerald-700 transition-colors"
                                 >
                                     CSV
                                 </button>
@@ -392,7 +392,7 @@ export default function ReportsPage({ patient }: ReportsPageProps) {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+                        className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4"
                         onClick={() => setShowReportModal(false)}
                     >
                         <motion.div
@@ -400,36 +400,36 @@ export default function ReportsPage({ patient }: ReportsPageProps) {
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.9, opacity: 0 }}
                             onClick={(e) => e.stopPropagation()}
-                            className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-hidden"
+                            className="bg-zinc-900 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-hidden border border-white/10"
                         >
-                            <div className="p-6 border-b border-slate-100 flex items-center justify-between">
+                            <div className="p-6 border-b border-white/10 flex items-center justify-between bg-white/5">
                                 <div>
-                                    <h3 className="text-xl font-bold text-slate-800">{viewingReport.title}</h3>
-                                    <p className="text-sm text-slate-500">Generated on {viewingReport.date}</p>
+                                    <h3 className="text-xl font-bold text-white">{viewingReport.title}</h3>
+                                    <p className="text-sm text-slate-400">Generated on {viewingReport.date}</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <button
                                         onClick={() => exportReport(viewingReport, 'txt')}
-                                        className="p-2 hover:bg-slate-100 rounded-lg"
+                                        className="p-2 hover:bg-white/10 rounded-lg"
                                     >
-                                        <Download className="w-5 h-5 text-slate-600" />
+                                        <Download className="w-5 h-5 text-slate-400" />
                                     </button>
                                     <button
                                         onClick={() => window.print()}
-                                        className="p-2 hover:bg-slate-100 rounded-lg"
+                                        className="p-2 hover:bg-white/10 rounded-lg"
                                     >
-                                        <Printer className="w-5 h-5 text-slate-600" />
+                                        <Printer className="w-5 h-5 text-slate-400" />
                                     </button>
                                     <button
                                         onClick={() => setShowReportModal(false)}
-                                        className="p-2 hover:bg-slate-100 rounded-lg"
+                                        className="p-2 hover:bg-white/10 rounded-lg"
                                     >
-                                        <X className="w-5 h-5 text-slate-600" />
+                                        <X className="w-5 h-5 text-slate-400" />
                                     </button>
                                 </div>
                             </div>
-                            <div className="p-6 overflow-y-auto max-h-[60vh]">
-                                <pre className="whitespace-pre-wrap font-mono text-sm text-slate-700 leading-relaxed">
+                            <div className="p-6 overflow-y-auto max-h-[60vh] bg-black/50">
+                                <pre className="whitespace-pre-wrap font-mono text-sm text-slate-300 leading-relaxed">
                                     {viewingReport.content}
                                 </pre>
                             </div>

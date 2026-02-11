@@ -19,6 +19,7 @@ interface WhyPanelProps {
     selectedOrgan: OrganVisualState | null;
     organDisplayName?: string;
     className?: string;
+    isDark?: boolean; // Added for compatibility, though we default to dark now
 }
 
 /**
@@ -30,7 +31,7 @@ interface WhyPanelProps {
  * - Confidence scores
  * - Effect direction (improvement / worsening)
  */
-export default function WhyPanel({ selectedOrgan, organDisplayName, className = '' }: WhyPanelProps) {
+export default function WhyPanel({ selectedOrgan, organDisplayName, className = '', isDark = true }: WhyPanelProps) {
     // Generate explanation sources from organ state
     const explanationSources = React.useMemo((): OrganExplanationSource[] => {
         if (!selectedOrgan) return [];
@@ -151,7 +152,7 @@ export default function WhyPanel({ selectedOrgan, organDisplayName, className = 
             case 'report': return 'text-amber-400 bg-amber-500/10 border-amber-500/20';
             case 'vital': return 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20';
             case 'simulation': return 'text-violet-400 bg-violet-500/10 border-violet-500/20';
-            default: return 'text-zinc-400 bg-zinc-500/10 border-zinc-500/20';
+            default: return 'text-zinc-400 bg-white/5 border-white/5';
         }
     };
 
@@ -159,19 +160,19 @@ export default function WhyPanel({ selectedOrgan, organDisplayName, className = 
         <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className={`bg-zinc-900/80 backdrop-blur-xl border border-zinc-800 rounded-2xl overflow-hidden ${className}`}
+            className={`glass-card rounded-2xl overflow-hidden flex flex-col h-full border border-white/10 ${className}`}
         >
             {/* Header */}
-            <div className="px-4 py-3 border-b border-zinc-800 bg-zinc-900/50">
+            <div className="px-4 py-3 border-b border-white/10 bg-white/5">
                 <div className="flex items-center gap-2">
                     <Brain className="w-4 h-4 text-violet-400" />
                     <h3 className="text-sm font-semibold text-white">Why Panel</h3>
                 </div>
-                <p className="text-[10px] text-zinc-500 mt-0.5">Explanation for organ state</p>
+                <p className="text-[10px] text-slate-400 mt-0.5">Explanation for organ state</p>
             </div>
 
             {/* Content */}
-            <div className="p-4 max-h-[400px] overflow-y-auto">
+            <div className="p-4 flex-1 overflow-y-auto">
                 <AnimatePresence mode="wait">
                     {!selectedOrgan ? (
                         <motion.div
@@ -181,9 +182,9 @@ export default function WhyPanel({ selectedOrgan, organDisplayName, className = 
                             exit={{ opacity: 0 }}
                             className="text-center py-8"
                         >
-                            <Brain className="w-10 h-10 mx-auto text-zinc-600 mb-3" />
-                            <p className="text-sm text-zinc-500">Select an organ</p>
-                            <p className="text-[10px] text-zinc-600">Click on the 3D model to see why it's in its current state</p>
+                            <Brain className="w-10 h-10 mx-auto text-slate-600 mb-3" />
+                            <p className="text-sm text-slate-500">Select an organ</p>
+                            <p className="text-[10px] text-slate-600">Click on the 3D model to see why it's in its current state</p>
                         </motion.div>
                     ) : (
                         <motion.div
@@ -201,8 +202,8 @@ export default function WhyPanel({ selectedOrgan, organDisplayName, className = 
                                     </h4>
                                     <div className="flex items-center gap-2 mt-1">
                                         <span className={`text-xs font-semibold uppercase px-2 py-0.5 rounded ${selectedOrgan.status === 'stable' ? 'bg-emerald-500/20 text-emerald-400' :
-                                                selectedOrgan.status === 'stressed' ? 'bg-orange-500/20 text-orange-400' :
-                                                    'bg-red-500/20 text-red-400'
+                                            selectedOrgan.status === 'stressed' ? 'bg-orange-500/20 text-orange-400' :
+                                                'bg-red-500/20 text-red-400'
                                             }`}>
                                             {selectedOrgan.status}
                                         </span>
@@ -220,11 +221,11 @@ export default function WhyPanel({ selectedOrgan, organDisplayName, className = 
                             </div>
 
                             {/* Divider */}
-                            <div className="border-t border-zinc-800" />
+                            <div className="border-t border-white/10" />
 
                             {/* Why is this organ in this state? */}
                             <div>
-                                <p className="text-xs text-zinc-400 mb-3 flex items-center gap-1">
+                                <p className="text-xs text-slate-400 mb-3 flex items-center gap-1">
                                     <AlertTriangle className="w-3 h-3" />
                                     Why is {organDisplayName || selectedOrgan.organ_id} {selectedOrgan.status}?
                                 </p>
@@ -232,7 +233,7 @@ export default function WhyPanel({ selectedOrgan, organDisplayName, className = 
                                 {explanationSources.length === 0 ? (
                                     <div className="text-center py-4">
                                         <p className="text-sm text-emerald-400">✓ No concerning factors</p>
-                                        <p className="text-[10px] text-zinc-500">This organ is functioning normally</p>
+                                        <p className="text-[10px] text-slate-500">This organ is functioning normally</p>
                                     </div>
                                 ) : (
                                     <div className="space-y-2">
@@ -250,7 +251,7 @@ export default function WhyPanel({ selectedOrgan, organDisplayName, className = 
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <div className="flex items-center gap-2 mb-1">
-                                                            <span className="text-xs font-semibold uppercase text-zinc-500">
+                                                            <span className="text-xs font-semibold uppercase text-slate-400">
                                                                 {source.type}
                                                             </span>
                                                             {source.changePercent && (
@@ -269,11 +270,11 @@ export default function WhyPanel({ selectedOrgan, organDisplayName, className = 
                                                             {source.name}
                                                         </p>
                                                         {source.value && (
-                                                            <p className="text-[11px] text-zinc-400 mt-0.5">
+                                                            <p className="text-[11px] text-slate-400 mt-0.5">
                                                                 {source.value}
                                                             </p>
                                                         )}
-                                                        <div className="flex items-center gap-3 mt-2 text-[10px] text-zinc-500">
+                                                        <div className="flex items-center gap-3 mt-2 text-[10px] text-slate-500">
                                                             <span className="flex items-center gap-1">
                                                                 <Clock className="w-3 h-3" />
                                                                 {source.timestamp}

@@ -42,10 +42,17 @@ import asyncio
 async def lifespan(app: FastAPI):
     """Application lifespan events."""
     # Startup
-    await init_db()
+    try:
+        print("Initializing database...")
+        await init_db()
+        print("Database initialized successfully.")
+    except Exception as e:
+        print(f"Database initialization failed: {e}")
+        import traceback
+        traceback.print_exc()
     
     # Start Wearable Poller
-    asyncio.create_task(poll_wearables())
+    # asyncio.create_task(poll_wearables())
     
     yield
     # Shutdown
@@ -64,7 +71,7 @@ app = FastAPI(
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173"],
+    allow_origins=["http://localhost:3000", "http://localhost:3001", "http://localhost:3002", "http://localhost:5173", "http://127.0.0.1:3000", "http://127.0.0.1:3001", "http://127.0.0.1:3002"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

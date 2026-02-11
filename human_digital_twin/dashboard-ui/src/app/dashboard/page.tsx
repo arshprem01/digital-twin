@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, UserPlus } from 'lucide-react';
+import { User, UserPlus, Info } from 'lucide-react';
 import Sidebar from '@/components/Sidebar';
+import SpotlightCard from '@/components/ui/SpotlightCard';
 import HealthScoreCard from '@/components/HealthScoreCard';
 import VitalsMonitor from '@/components/VitalsMonitor';
 import RiskAssessmentPanel from '@/components/RiskAssessmentPanel';
@@ -21,6 +22,7 @@ import AnatomyBuilderPage from '@/components/pages/AnatomyBuilderPage';
 import PredictionPage from '@/components/pages/PredictionPage';
 import HistoryPage from '@/components/pages/HistoryPage';
 import SettingsPage from '@/components/pages/SettingsPage';
+import TwinPage from '@/components/pages/TwinPage';
 import AIAssistant from '@/components/AIAssistant';
 import WearableConnectModal from '@/components/wearables/WearableConnectModal';
 import { useHealthData, HealthSnapshot } from '@/hooks/useHealthData';
@@ -31,6 +33,9 @@ import VisualStateDebugPanel from '@/components/VisualStateDebugPanel';
 import { UserProvider, useUserContext } from '@/hooks/useUserContext';
 import UserSwitcher from '@/components/UserSwitcher';
 import UserRegistrationModal from '@/components/UserRegistrationModal';
+import { SimulationProvider } from '@/components/simulation/SimulationProvider';
+import { TimelineScrubber } from '@/components/simulation/TimelineScrubber';
+import { ExplainableOverlay } from '@/components/simulation/ExplainableOverlay';
 
 interface UserProfile {
     firstName: string;
@@ -97,12 +102,7 @@ const calculateHealthScore = (profile: UserProfile | null) => {
     return Math.max(0, Math.min(100, score));
 };
 
-import { SimulationProvider } from '@/components/simulation/SimulationProvider';
-import { TimelineScrubber } from '@/components/simulation/TimelineScrubber';
-import { ExplainableOverlay } from '@/components/simulation/ExplainableOverlay';
-
 function DashboardContent() {
-    // ... existing component logic moved here ...
     const [activeTab, setActiveTab] = useState('overview');
     const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -211,7 +211,7 @@ function DashboardContent() {
         respiratoryRate: 16,
     } : null);
 
-    const renderContent = () => {        // Use AI-generated predictions from backend (no random data!)
+    const renderContent = () => {
         const risks = aiRisks.map(r => ({
             type: r.type,
             level: r.level,
@@ -221,37 +221,6 @@ function DashboardContent() {
             confidence: r.confidence,
             explanation: r.explanation
         }));
-
-        // Use medications hook - wired to backend
-        // This replaces the static profile-based medications
-        // const medicationsList is now provided by useMedications hook below
-
-        // Generate anatomy status based on AI Risks
-        const getOrganStatus = (organ: string) => {
-            const risk = aiRisks.find(r => r.type.toLowerCase().includes(organ.toLowerCase()));
-            if (!risk) return 'Healthy';
-            if (risk.level === 'high') return 'Critical';
-            if (risk.level === 'moderate') return 'Monitor';
-            return 'Healthy';
-        };
-
-        const anatomyData = {
-            brain: { status: 'Healthy', metrics: [{ label: 'Cognitive', value: '95/100' }] },
-            heart: {
-                status: getOrganStatus('cardiovascular') === 'Critical' ? 'Critical' : getOrganStatus('cardiovascular') === 'Monitor' ? 'Monitor' : 'Healthy',
-                metrics: [{ label: 'EF', value: '60%' }]
-            },
-            lungs: { status: 'Healthy', metrics: [{ label: 'SpO2', value: `${vitals?.spO2}%` }] },
-            liver: {
-                status: getOrganStatus('liver'),
-                metrics: [{ label: 'ALT', value: 'Normal' }]
-            },
-            stomach: { status: 'Healthy', metrics: [{ label: 'Digestion', value: 'Good' }] },
-            kidneys: {
-                status: getOrganStatus('kidney'),
-                metrics: [{ label: 'GFR', value: 'Normal' }]
-            },
-        };
 
         // Generate Nutrition Data
         const nutritionData = {
@@ -284,16 +253,16 @@ function DashboardContent() {
                     exit="exit"
                     className="flex flex-col items-center justify-center h-[60vh] text-center"
                 >
-                    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center mb-6">
-                        <UserPlus className="w-12 h-12 text-white" />
+                    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-cyan-600 to-blue-800 flex items-center justify-center mb-6 shadow-xl shadow-cyan-500/30">
+                        <UserPlus className="w-10 h-10 text-white" />
                     </div>
-                    <h2 className="text-2xl font-bold text-white mb-2">Create Your Profile</h2>
-                    <p className="text-zinc-400 mb-6 max-w-md">
+                    <h2 className="text-2xl font-bold font-heading text-white mb-2">Create Your Profile</h2>
+                    <p className="text-slate-400 mb-6 max-w-md">
                         Enter your health data to create your personalized digital twin and unlock all features.
                     </p>
                     <button
                         onClick={() => setActiveTab('profile')}
-                        className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-white rounded-xl font-medium hover:opacity-90 transition-opacity"
+                        className="px-6 py-3 btn-primary text-white rounded-xl font-medium hover:opacity-90 transition-opacity shadow-lg"
                     >
                         Create Profile Now
                     </button>
@@ -316,9 +285,7 @@ function DashboardContent() {
                         <div className="grid grid-cols-12 gap-6">
                             {/* 3D Anatomy - PRIMARY ELEMENT - Takes 8 columns */}
                             <div className="col-span-12 xl:col-span-8">
-                                <div className="bg-gradient-to-br from-zinc-900/90 via-zinc-900/50 to-zinc-950 rounded-3xl border border-zinc-800 p-1 shadow-2xl">
-                                    <AnatomyViewer isLarge={true} patientId={activePatientId} />
-                                </div>
+                                <AnatomyViewer isLarge={true} patientId={activePatientId} />
                             </div>
 
                             {/* Supporting Info - Right Column */}
@@ -327,27 +294,27 @@ function DashboardContent() {
                                 <HealthScoreCard score={patient?.healthScore || 0} />
 
                                 {/* Quick Vitals Summary */}
-                                <div className="bg-zinc-900/80 backdrop-blur-xl border border-zinc-800 rounded-2xl p-4">
-                                    <h4 className="text-sm font-semibold text-zinc-400 mb-3">Live Vitals</h4>
+                                <SpotlightCard className="p-4 rounded-xl" spotlightColor="rgba(13, 184, 211, 0.15)">
+                                    <h4 className="text-sm font-semibold text-slate-400 mb-3 uppercase tracking-wider font-heading">Live Vitals</h4>
                                     <div className="grid grid-cols-2 gap-3">
-                                        <div className="bg-zinc-800/50 rounded-xl p-3 text-center">
+                                        <div className="bg-white/5 rounded-xl p-3 text-center border border-white/10">
                                             <p className="text-2xl font-bold text-white">{vitals?.heartRate || '--'}</p>
-                                            <p className="text-xs text-zinc-500">Heart Rate</p>
+                                            <p className="text-xs text-slate-400">Heart Rate</p>
                                         </div>
-                                        <div className="bg-zinc-800/50 rounded-xl p-3 text-center">
+                                        <div className="bg-white/5 rounded-xl p-3 text-center border border-white/10">
                                             <p className="text-2xl font-bold text-white">{vitals?.bloodPressure?.systolic || '--'}/{vitals?.bloodPressure?.diastolic || '--'}</p>
-                                            <p className="text-xs text-zinc-500">Blood Pressure</p>
+                                            <p className="text-xs text-slate-400">Blood Pressure</p>
                                         </div>
-                                        <div className="bg-zinc-800/50 rounded-xl p-3 text-center">
-                                            <p className="text-2xl font-bold text-cyan-400">{vitals?.spO2 || '--'}%</p>
-                                            <p className="text-xs text-zinc-500">SpO2</p>
+                                        <div className="bg-white/5 rounded-xl p-3 text-center border border-white/10">
+                                            <p className="text-2xl font-bold text-blue-400">{vitals?.spO2 || '--'}%</p>
+                                            <p className="text-xs text-slate-400">SpO2</p>
                                         </div>
-                                        <div className="bg-zinc-800/50 rounded-xl p-3 text-center">
+                                        <div className="bg-white/5 rounded-xl p-3 text-center border border-white/10">
                                             <p className="text-2xl font-bold text-white">{vitals?.temperature?.toFixed(1) || '--'}°F</p>
-                                            <p className="text-xs text-zinc-500">Temp</p>
+                                            <p className="text-xs text-slate-400">Temp</p>
                                         </div>
                                     </div>
-                                </div>
+                                </SpotlightCard>
 
                                 {/* Medications Quick View */}
                                 <MedicationTracker
@@ -389,6 +356,8 @@ function DashboardContent() {
                         </div>
                     </motion.div>
                 );
+            case 'twin':
+                return <TwinPage />;
             case 'vitals':
                 return <VitalsPage patient={patient!} vitals={vitals || { heartRate: 0, bloodPressure: { systolic: 0, diastolic: 0 }, temperature: 0, spO2: 0, respiratoryRate: 0 }} />;
             case 'risks':
@@ -402,7 +371,7 @@ function DashboardContent() {
             case 'reports':
                 return <ReportsPage patient={patient!} />;
             case 'profile':
-                return <ProfilePage saveSnapshot={saveSnapshot} />;
+                return <ProfilePage />;
             case 'anatomy-builder':
                 return <AnatomyBuilderPage />;
             case 'predictions':
@@ -426,6 +395,7 @@ function DashboardContent() {
     const getPageTitle = () => {
         const titles: Record<string, { title: string; subtitle: string }> = {
             overview: { title: 'Digital Twin Dashboard', subtitle: 'AI-Powered Health Monitoring & Prediction' },
+            twin: { title: 'My Digital Twin', subtitle: 'Connect Devices & Manage Profile' },
             vitals: { title: 'Vital Signs Monitor', subtitle: 'Real-time physiological tracking' },
             risks: { title: 'Risk Analysis', subtitle: 'AI-powered disease prediction' },
             anatomy: { title: '3D Anatomy Viewer', subtitle: 'Interactive body visualization' },
@@ -445,7 +415,9 @@ function DashboardContent() {
     const pageInfo = getPageTitle();
 
     return (
-        <div className="min-h-screen bg-[#0a0a0a] relative overflow-x-hidden selection:bg-lime-500 selection:text-black">
+        <div className="min-h-screen bg-transparent relative overflow-x-hidden selection:bg-cyan-900 selection:text-white">
+
+
             <Sidebar activeTab={activeTab} onTabChange={handleTabChange} />
 
             {/* Main Content with Margin for Fixed Sidebar */}
@@ -454,15 +426,15 @@ function DashboardContent() {
                 {/* Header Section */}
                 <header className="flex justify-between items-center mb-8">
                     <div>
-                        <h2 className="text-3xl font-bold text-white tracking-tight">{pageInfo.title}</h2>
-                        <p className="text-zinc-400 mt-1">{pageInfo.subtitle}</p>
+                        <h2 className="text-3xl font-bold font-heading text-white tracking-tight">{pageInfo.title}</h2>
+                        <p className="text-slate-400 mt-1">{pageInfo.subtitle}</p>
                     </div>
 
                     {/* Top Right Actions */}
                     <div className="flex items-center gap-4">
-                        <div className="glass-premium px-4 py-2 rounded-xl flex items-center gap-3">
-                            <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                            <span className="text-xs font-semibold tracking-wider text-zinc-300">LIVE MONITORING</span>
+                        <div className="glass-card px-4 py-2 rounded-xl flex items-center gap-3 border border-slate-700 bg-black/40">
+                            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="text-xs font-semibold tracking-wider text-slate-300">LIVE MONITORING</span>
                         </div>
                         <UserSwitcher onCreateNew={() => setIsRegistrationModalOpen(true)} />
                     </div>

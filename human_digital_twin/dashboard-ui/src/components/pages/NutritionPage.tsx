@@ -73,7 +73,7 @@ export default function NutritionPage({ patient, nutritionData }: NutritionPageP
     const renderProgressBar = (current: number, target: number, colorClass: string) => {
         const progress = Math.min((current / target) * 100, 100);
         return (
-            <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden mt-2">
+            <div className="h-1.5 bg-white/10 rounded-full overflow-hidden mt-2 border border-white/5">
                 <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${progress}%` }}
@@ -96,14 +96,14 @@ export default function NutritionPage({ patient, nutritionData }: NutritionPageP
                 {/* Calories */}
                 <div className="glass-card rounded-2xl p-4">
                     <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 rounded-lg bg-orange-500/10 text-orange-500">
+                        <div className="p-2 rounded-lg bg-orange-500/10 text-orange-400 border border-orange-500/20">
                             <Flame className="w-4 h-4" />
                         </div>
-                        <span className="text-sm text-zinc-400">Calories</span>
+                        <span className="text-sm text-slate-400">Calories</span>
                     </div>
                     <div className="flex items-end gap-1">
                         <span className="text-xl font-bold text-white font-[Outfit]">{stats.calories.current}</span>
-                        <span className="text-xs text-zinc-500 mb-1">/ {stats.calories.target}</span>
+                        <span className="text-xs text-slate-500 mb-1">/ {stats.calories.target}</span>
                     </div>
                     {renderProgressBar(stats.calories.current, stats.calories.target, 'bg-orange-500')}
                 </div>
@@ -111,14 +111,14 @@ export default function NutritionPage({ patient, nutritionData }: NutritionPageP
                 {/* Protein */}
                 <div className="glass-card rounded-2xl p-4">
                     <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 rounded-lg bg-green-500/10 text-green-500">
+                        <div className="p-2 rounded-lg bg-green-500/10 text-green-400 border border-green-500/20">
                             <Beef className="w-4 h-4" />
                         </div>
-                        <span className="text-sm text-zinc-400">Protein</span>
+                        <span className="text-sm text-slate-400">Protein</span>
                     </div>
                     <div className="flex items-end gap-1">
                         <span className="text-xl font-bold text-white font-[Outfit]">{stats.macros.protein.current}g</span>
-                        <span className="text-xs text-zinc-500 mb-1">/ {stats.macros.protein.target}g</span>
+                        <span className="text-xs text-slate-500 mb-1">/ {stats.macros.protein.target}g</span>
                     </div>
                     {renderProgressBar(stats.macros.protein.current, stats.macros.protein.target, 'bg-green-500')}
                 </div>
@@ -126,14 +126,14 @@ export default function NutritionPage({ patient, nutritionData }: NutritionPageP
                 {/* Carbs */}
                 <div className="glass-card rounded-2xl p-4">
                     <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 rounded-lg bg-blue-500/10 text-blue-500">
+                        <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">
                             <Wheat className="w-4 h-4" />
                         </div>
-                        <span className="text-sm text-zinc-400">Carbs</span>
+                        <span className="text-sm text-slate-400">Carbs</span>
                     </div>
                     <div className="flex items-end gap-1">
                         <span className="text-xl font-bold text-white font-[Outfit]">{stats.macros.carbs.current}g</span>
-                        <span className="text-xs text-zinc-500 mb-1">/ {stats.macros.carbs.target}g</span>
+                        <span className="text-xs text-slate-500 mb-1">/ {stats.macros.carbs.target}g</span>
                     </div>
                     {renderProgressBar(stats.macros.carbs.current, stats.macros.carbs.target, 'bg-blue-500')}
                 </div>
@@ -141,14 +141,14 @@ export default function NutritionPage({ patient, nutritionData }: NutritionPageP
                 {/* Fats */}
                 <div className="glass-card rounded-2xl p-4">
                     <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 rounded-lg bg-pink-500/10 text-pink-500">
+                        <div className="p-2 rounded-lg bg-pink-500/10 text-pink-400 border border-pink-500/20">
                             <Apple className="w-4 h-4" />
                         </div>
-                        <span className="text-sm text-zinc-400">Fats</span>
+                        <span className="text-sm text-slate-400">Fats</span>
                     </div>
                     <div className="flex items-end gap-1">
                         <span className="text-xl font-bold text-white font-[Outfit]">{stats.macros.fats.current}g</span>
-                        <span className="text-xs text-zinc-500 mb-1">/ {stats.macros.fats.target}g</span>
+                        <span className="text-xs text-slate-500 mb-1">/ {stats.macros.fats.target}g</span>
                     </div>
                     {renderProgressBar(stats.macros.fats.current, stats.macros.fats.target, 'bg-pink-500')}
                 </div>
@@ -158,16 +158,16 @@ export default function NutritionPage({ patient, nutritionData }: NutritionPageP
                 {/* Main Content Area */}
                 <div className="col-span-12 lg:col-span-8 space-y-6">
                     {/* Weekly Chart */}
-                    <div className="glass-premium rounded-2xl p-6">
-                        <h3 className="text-sm font-medium text-zinc-400 uppercase tracking-wider mb-6">Weekly Hydration</h3>
+                    <div className="glass-card rounded-2xl p-6">
+                        <h3 className="text-sm font-medium text-slate-400 uppercase tracking-wider mb-6">Weekly Hydration</h3>
                         <div className="h-64">
                             <ResponsiveContainer width="100%" height="100%">
                                 <BarChart data={stats.weekly}>
-                                    <CartesianGrid strokeDasharray="3 3" stroke="#27272a" horizontal={true} vertical={false} />
-                                    <XAxis dataKey="day" stroke="#52525b" fontSize={12} tickLine={false} axisLine={false} />
-                                    <YAxis stroke="#52525b" fontSize={12} tickLine={false} axisLine={false} />
+                                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" horizontal={true} vertical={false} />
+                                    <XAxis dataKey="day" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
+                                    <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
                                     <Tooltip
-                                        contentStyle={{ backgroundColor: '#18181b', border: '1px solid #27272a', borderRadius: '8px' }}
+                                        contentStyle={{ backgroundColor: '#000000', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: '#ffffff' }}
                                         cursor={{ fill: 'rgba(255,255,255,0.05)' }}
                                     />
                                     <Bar dataKey="water" fill="#06b6d4" radius={[4, 4, 0, 0]} />
@@ -179,22 +179,22 @@ export default function NutritionPage({ patient, nutritionData }: NutritionPageP
                     {/* Meal Suggestions */}
                     <div className="glass-card rounded-2xl p-6">
                         <div className="flex items-center justify-between mb-4">
-                            <h3 className="text-sm font-medium text-zinc-400 uppercase tracking-wider">Recommended</h3>
-                            <button className="text-xs text-indigo-400 hover:text-indigo-300">View All</button>
+                            <h3 className="text-sm font-medium text-slate-400 uppercase tracking-wider">Recommended</h3>
+                            <button className="text-xs text-blue-400 hover:text-blue-300 font-medium">View All</button>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {suggestions.map((item, i) => (
-                                <div key={i} className="flex items-center justify-between p-3 bg-zinc-900/50 rounded-xl border border-zinc-800 hover:border-zinc-700 transition-colors cursor-pointer group">
+                                <div key={i} className="flex items-center justify-between p-3 bg-white/5 rounded-xl border border-white/10 hover:border-blue-500/30 hover:bg-white/10 hover:shadow-sm transition-all cursor-pointer group">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-10 h-10 rounded-lg bg-zinc-800 flex items-center justify-center text-zinc-400 group-hover:bg-zinc-700 group-hover:text-white transition-colors">
+                                        <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-slate-400 group-hover:bg-blue-500/20 group-hover:text-blue-400 transition-colors">
                                             <Salad className="w-5 h-5" />
                                         </div>
                                         <div>
-                                            <p className="text-sm font-medium text-zinc-200">{item.food}</p>
-                                            <p className="text-[10px] text-zinc-500">{item.calories} kcal</p>
+                                            <p className="text-sm font-medium text-white">{item.food}</p>
+                                            <p className="text-[10px] text-slate-500">{item.calories} kcal</p>
                                         </div>
                                     </div>
-                                    <ChevronRight className="w-4 h-4 text-zinc-600 group-hover:text-zinc-400" />
+                                    <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-blue-400" />
                                 </div>
                             ))}
                         </div>
@@ -205,7 +205,7 @@ export default function NutritionPage({ patient, nutritionData }: NutritionPageP
                 <div className="col-span-12 lg:col-span-4 space-y-6">
                     {/* Macro Distribution */}
                     <div className="glass-card rounded-2xl p-6">
-                        <h3 className="text-sm font-medium text-zinc-400 uppercase tracking-wider mb-4">Macro Balance</h3>
+                        <h3 className="text-sm font-medium text-slate-400 uppercase tracking-wider mb-4">Macro Balance</h3>
                         <div className="h-48 relative">
                             <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
@@ -226,14 +226,14 @@ export default function NutritionPage({ patient, nutritionData }: NutritionPageP
                             </ResponsiveContainer>
                             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                                 <span className="text-2xl font-bold text-white font-[Outfit]">100%</span>
-                                <span className="text-[10px] text-zinc-500">Daily Goal</span>
+                                <span className="text-[10px] text-slate-500">Daily Goal</span>
                             </div>
                         </div>
                         <div className="flex justify-center gap-4 mt-2">
                             {macroData.map((macro) => (
                                 <div key={macro.name} className="flex items-center gap-2">
                                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: macro.color }} />
-                                    <span className="text-xs text-zinc-400">{macro.name}</span>
+                                    <span className="text-xs text-slate-400">{macro.name}</span>
                                 </div>
                             ))}
                         </div>
